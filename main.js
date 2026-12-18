@@ -16,6 +16,7 @@ function renderProducts(list) {
     card.classList.add("card");
     const title = document.createElement("a");
     title.textContent = el.name;
+    title.href = `details.html`
     const desc = document.createElement("p");
     desc.textContent = el.description;
     const img = document.createElement("img");
