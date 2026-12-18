@@ -3,3 +3,34 @@
   box-sizing: border-box;
   padding: 0;
 }
+
+header {
+  background-color: #df0f0f;
+  height: 80px;
+
+}
+
+main {
+  background-color: #0951eb;
+  flex: 1;
+}
+
+footer {
+  background-color: #07ec3c;
+  height: 120px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 1rem;
+  align-items: center;
+}
