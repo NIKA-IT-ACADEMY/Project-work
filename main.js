@@ -1,4 +1,5 @@
 import { getData } from "./api.js";
+const productList = document.querySelector(".productsList");
 
 async function getProducts() {
   const list =
@@ -6,17 +7,27 @@ async function getProducts() {
 `);
 
   console.log(list.data.products);
+  renderProducts(list.data.products);
 }
 
 function renderProducts(list) {
   list.forEach((el) => {
     const card = document.createElement("div");
+    card.classList.add("card");
     const title = document.createElement("a");
+    title.textContent = el.name;
     const desc = document.createElement("p");
+    desc.textContent = el.description;
     const img = document.createElement("img");
+    img.src = el.image;
     const rating = document.createElement("span");
+    rating.textContent = "⭐️" + el.rate;
     const price = document.createElement("span");
+    price.textContent = el.price + " lari";
     const btn = document.createElement("button");
+    btn.textContent = "add to cart";
+    card.append(img, title, desc, rating, price, btn);
+    productList.append(card);
   });
 }
 
