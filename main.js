@@ -2,12 +2,16 @@ import { getData } from "./api.js";
 const productList = document.querySelector(".productsList");
 
 async function getProducts() {
-  const list =
-    await getData(`https://restaurantapi.stepacademy.ge/api/products/filter
+  try {
+    const list =
+      await getData(`https://restaurantapi.stepacademy.ge/api/products/filter
 `);
 
-  console.log(list.data.products);
-  renderProducts(list.data.products);
+    console.log(list.data.products);
+    renderProducts(list.data.products);
+  } catch (error) {
+    productList.textContent = "დაფიქსირდა შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.";
+  }
 }
 
 function renderProducts(list) {
@@ -16,7 +20,7 @@ function renderProducts(list) {
     card.classList.add("card");
     const title = document.createElement("a");
     title.textContent = el.name;
-    title.href = `details.html`
+    title.href = `details.html`;
     const desc = document.createElement("p");
     desc.textContent = el.description;
     const img = document.createElement("img");
