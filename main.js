@@ -2,11 +2,13 @@ import { getData } from "./api.js";
 
 // სელექტორები
 const productList = document.querySelector(".productsList");
+const takeSelect = document.querySelector(".takeSelect");
 
 async function getProducts() {
   try {
+    const take = takeSelect.value;
     const list =
-      await getData(`https://restaurantapi.stepacademy.ge/api/products/filter
+      await getData(`https://restaurantapi.stepacademy.ge/api/products/filter?Take=${take}
 `);
 
     console.log(list.data.products);
@@ -17,6 +19,8 @@ async function getProducts() {
 }
 
 function renderProducts(list) {
+  productList.replaceChildren();
+
   list.forEach((el) => {
     const card = document.createElement("div");
     card.classList.add("card");
@@ -44,5 +48,7 @@ function renderProducts(list) {
     productList.append(card);
   });
 }
+
+takeSelect.addEventListener("change", getProducts);
 
 getProducts();
