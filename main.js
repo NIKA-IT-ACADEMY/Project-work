@@ -4,14 +4,25 @@ import { getData } from "./api.js";
 const productList = document.querySelector(".productsList");
 const takeSelect = document.querySelector(".takeSelect");
 
+// pagination სელექტორები
+const prevBtn = document.querySelector(".prevBtn");
+const nextBtn = document.querySelector(".nextBtn");
+const pageNumber = document.querySelector(".pageNumber");
+
+let page = 1;
+
 async function getProducts() {
   try {
     const take = takeSelect.value;
-    const list =
-      await getData(`https://restaurantapi.stepacademy.ge/api/products/filter?Take=${take}
-`);
 
-    console.log(list.data.products);
+    let url = `https://restaurantapi.stepacademy.ge/api/products/filter?Take=${take}&Page=${page}`;
+
+    const list = await getData(url);
+
+    pageNumber.textContent = page;
+    prevBtn.disabled = page === 1;
+    nextBtn.disabled = !list.data.hasMore;
+
     renderProducts(list.data.products);
   } catch (error) {
     productList.textContent = "დაფიქსირდა შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.";
@@ -50,5 +61,15 @@ function renderProducts(list) {
 }
 
 takeSelect.addEventListener("change", getProducts);
+
+prevBtn.addEventListener("click", () => {
+  page--;
+  getProducts();
+});
+
+nextBtn.addEventListener("click", () => {
+  page++;
+  getProducts();
+});
 
 getProducts();

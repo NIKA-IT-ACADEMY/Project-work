@@ -1,27 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./main.js"></script>
-  <title>Document</title>
-</head>
-<body>
-  <div class="wrapper">
-    <header></header>
-    <main>
-      <section class="menu">
-        <h1>MENU</h1>
-        <select class="takeSelect">
-          <option value="10">10</option>
-          <option value="25">25</option>
-          <option value="50">50</option>
-        </select>
-        <div class="productsList"></div>
-      </section>
-    </main>
-    <footer></footer>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <header></header>
+      <main>
+        <section class="menu">
+          <h1>MENU</h1>
+
+          <select class="takeSelect">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <div class="productsList"></div>
+
+          <!-- სხვა გვერდებზე გადასვლა -->
+          <div class="pages">
+            <button class="prevBtn">Previous</button>
+            <span class="pageNumber">1</span>
+            <button class="nextBtn">Next</button>
+          </div>
+          <!-- --------------------------- -->
+           
+        </section>
+      </main>
+      <footer></footer>
+    </div>
+  </body>
 </html>

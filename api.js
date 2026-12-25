@@ -1,4 +1,4 @@
-const API_KEY = "3627ef44-a838-4250-a8f1-31665aaa1861";
+const API_KEY = "aaf4a237-2fff-4c20-9d30-118982af8006";
 
 export async function getData(url) {
   try {
@@ -10,9 +10,9 @@ export async function getData(url) {
       },
     });
     console.log(resp);
-    
+
     if (!resp.ok) {
-      throw new Error(`http error: ${resp.status}`)
+      throw new Error(`http error: ${resp.status}`);
     }
 
     return resp.json();
