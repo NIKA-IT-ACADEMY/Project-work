@@ -84,3 +84,9 @@ footer {
   justify-content: center;
   align-items: center;
 }
+
+.filterForm {
+  border: 2px solid black;
+  padding: 1rem;
+  margin: 1rem;
+}
