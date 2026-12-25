@@ -17,12 +17,15 @@ async function getProducts() {
 
     let url = `https://restaurantapi.stepacademy.ge/api/products/filter?Take=${take}&Page=${page}`;
 
+    // დატას წამოღება
     const list = await getData(url);
 
+    // გვერდებზე გადასვლა
     pageNumber.textContent = page;
     prevBtn.disabled = page === 1;
     nextBtn.disabled = !list.data.hasMore;
 
+    // პროდუქტების ქარდების გამოსახვა
     renderProducts(list.data.products);
   } catch (error) {
     productList.textContent = "დაფიქსირდა შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.";
