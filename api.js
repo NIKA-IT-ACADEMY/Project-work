@@ -19,3 +19,20 @@ export async function getData(url) {
     console.log("დაფიქსირდა შეცდომა", error);
   }
 }
+
+export async function postData(url, userData) {
+  const resp = await fetch(url, {
+      method: "POST",
+      headers: {
+        "X-STEP-KEY": API_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData)
+    });
+
+    if (!resp.ok) {
+      throw new Error(`http error: ${resp.status}`);
+    }
+
+    return resp.json();
+}

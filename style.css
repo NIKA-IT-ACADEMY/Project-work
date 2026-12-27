@@ -90,3 +90,21 @@ footer {
   padding: 1rem;
   margin: 1rem;
 }
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth form{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+}
+
+.auth input {
+  height: 30px;
+  padding-inline: 0.5rem;
+}
