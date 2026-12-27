@@ -18,6 +18,7 @@ const filterForm = document.querySelector(".filterForm");
 const resetBtn = document.querySelector(".resetBtn");
 const veg = document.querySelector("#vegId");
 const rate = document.querySelector(".rate");
+const categorySelect = document.querySelector(".categorySelect");
 
 let page = 1;
 
@@ -30,6 +31,7 @@ async function getProducts() {
     if (searchInput.value) url += `&Query=${searchInput.value}`;
     if (rate.value) url += `&Rate=${rate.value}`;
     if (veg.checked) url += `&Vegetarian=true`;
+    if (categorySelect.value) url += `&CategoryId=${categorySelect.value}`;
 
     // დატას წამოღება
     const list = await getData(url);
@@ -44,6 +46,19 @@ async function getProducts() {
   } catch (error) {
     productList.textContent = "დაფიქსირდა შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.";
   }
+}
+
+async function getCategories() {
+  let data = await getData(
+    "https://restaurantapi.stepacademy.ge/api/categories",
+  );
+
+  data.data.forEach((el) => {
+    let option = document.createElement("option");
+    option.textContent = el.name;
+    option.value = el.id;
+    categorySelect.append(option);
+  });
 }
 
 function renderProducts(list) {
@@ -107,4 +122,5 @@ resetBtn.addEventListener("click", () => {
   getProducts();
 });
 
+getCategories();
 getProducts();
