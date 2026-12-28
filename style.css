@@ -85,26 +85,171 @@ footer {
   align-items: center;
 }
 
+:root {
+  --green: rgb(18, 183, 24);
+  --green-light: rgb(122, 236, 97);
+  --border: #d6dbd6;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #222;
+}
+
+/* ფორმების საერთო სტილი */
+input,
+select,
+button {
+  font: inherit;
+}
+
+input:not([type="checkbox"]),
+select {
+  height: 40px;
+  padding-inline: 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background-color: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:not([type="checkbox"]):hover,
+select:hover {
+  border-color: var(--green-light);
+}
+
+input:not([type="checkbox"]):focus,
+select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(18, 183, 24, 0.2);
+}
+
+input::placeholder {
+  color: #9aa39a;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+label {
+  cursor: pointer;
+}
+
+form button {
+  height: 40px;
+  padding-inline: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background-image: linear-gradient(90deg, var(--green-light), var(--green));
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+form button:hover {
+  box-shadow: 0 4px 12px rgba(18, 183, 24, 0.35);
+  transform: translateY(-1px);
+}
+
+form button:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+form button[type="button"] {
+  background: #fff;
+  border: 1.5px solid var(--green);
+  color: var(--green);
+}
+
+/* ფილტრის ფორმა */
 .filterForm {
-  border: 2px solid black;
-  padding: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px 8px;
+  padding: 1.2rem;
   margin: 1rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
-.auth {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.filterForm > select,
+.filterForm > button {
+  grid-column: 1 / -1;
 }
 
-.auth form{
+/* ძიების ფორმა */
+.searchForm {
+  display: flex;
+  gap: 8px;
+}
+
+.searchInput {
+  min-width: 260px;
+}
+
+/* რეგისტრაცია / ავტორიზაცია */
+.auth,
+.authContainer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 16px;
+  max-width: 380px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.auth h1,
+.authContainer h1 {
+  text-align: center;
+  color: var(--green);
+}
+
+.auth .registerBox,
+.auth .verifyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.auth [hidden] {
+  display: none;
+}
+
+.auth form,
+.authContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   width: 300px;
 }
 
-.auth input {
-  height: 30px;
-  padding-inline: 0.5rem;
+.auth a,
+.authContainer a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth a:hover,
+.authContainer a:hover {
+  text-decoration: underline;
+}
+
+.msg {
+  min-height: 1.2em;
+  text-align: center;
+  font-size: 0.9rem;
 }

@@ -1,4 +1,4 @@
-const API_KEY = "0637e776-bd87-4b5a-bdc3-51f5856e65bd";
+const API_KEY = "393a1785-2c28-4a97-a5f8-d61e5beef5aa";
 
 export async function getData(url) {
   try {
@@ -22,17 +22,33 @@ export async function getData(url) {
 
 export async function postData(url, userData) {
   const resp = await fetch(url, {
-      method: "POST",
-      headers: {
-        "X-STEP-KEY": API_KEY,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(userData)
-    });
+    method: "POST",
+    headers: {
+      "X-STEP-KEY": API_KEY,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+  });
 
-    if (!resp.ok) {
-      throw new Error(`http error: ${resp.status}`);
-    }
+  if (!resp.ok) {
+    throw new Error(`http error: ${resp.status}`);
+  }
 
-    return resp.json();
+  return resp.json();
+}
+export async function putData(url, userData) {
+  const resp = await fetch(url, {
+    method: "PUT",
+    headers: {
+      "X-STEP-KEY": API_KEY,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+  });
+
+  if (!resp.ok) {
+    throw new Error(`http error: ${resp.status}`);
+  }
+
+  return resp.json();
 }

@@ -3,6 +3,9 @@ import { getData } from "./api.js";
 // სელექტორები
 const productList = document.querySelector(".productsList");
 const takeSelect = document.querySelector(".takeSelect");
+const guestLinks = document.querySelector(".guestLinks");
+const userLinks = document.querySelector(".userLinks");
+const logoutBtn = document.querySelector(".logoutBtn");
 
 // pagination სელექტორები
 const prevBtn = document.querySelector(".prevBtn");

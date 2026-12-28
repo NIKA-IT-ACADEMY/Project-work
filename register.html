@@ -9,15 +9,31 @@
   </head>
   <body>
     <div class="auth">
-      <h1>Register</h1>
+      <div class="registerBox">
+        <h1>Register</h1>
 
-      <form class="registerForm">
-        <input type="text" class="firstName" placeholder="firstName" required/>
-        <input type="text" class="lastName" placeholder="lastName" />
-        <input type="email" class="email" placeholder="email" />
-        <input type="password" class="password" placeholder="password" />
-        <button>რეგისტრაცია</button>
-      </form>
+        <form class="registerForm">
+          <input
+            type="text"
+            class="firstName"
+            placeholder="firstName"
+            required />
+          <input type="text" class="lastName" placeholder="lastName" />
+          <input type="email" class="email" placeholder="email" />
+          <input type="password" class="password" placeholder="password" />
+          <button>რეგისტრაცია</button>
+        </form>
+      </div>
+
+      <div class="verifyBox" hidden>
+        <h1>Verify</h1>
+        <form class="verifyForm">
+          <input type="text" class="code" placeholder="code" />
+          <button>დადასტურება</button>
+        </form>
+      </div>
+
+      <a href="signin.html">უკვე მაქვს ანგარიში</a>
       <p class="msg"></p>
     </div>
   </body>
